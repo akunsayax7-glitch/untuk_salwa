@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Salwa ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Segoe UI,sans-serif;
+background:linear-gradient(135deg,#ff4d88,#ff8fb1);
+color:white;
+overflow-x:hidden;
+text-align:center;
+}
+
+#start{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+button{
+padding:15px 30px;
+font-size:20px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+}
+
+#main{
+display:none;
+padding:20px;
+}
+
+.neon{
+font-size:50px;
+font-weight:bold;
+animation:glow 1.5s infinite alternate;
+margin-top:10px;
+}
+
+@keyframes glow{
+from{
+text-shadow:0 0 10px #fff;
+}
+to{
+text-shadow:0 0 30px #fff,0 0 60px pink;
+}
+}
+
+img{
+width:260px;
+max-width:90%;
+border-radius:20px;
+margin:20px 0;
+box-shadow:0 0 20px rgba(0,0,0,.4);
+}
+
+.card{
+background:rgba(255,255,255,.15);
+padding:20px;
+border-radius:20px;
+backdrop-filter:blur(8px);
+max-width:800px;
+margin:auto;
+}
+
+#typing{
+white-space:pre-line;
+text-align:left;
+line-height:1.8;
+font-size:18px;
+}
+
+#countdown{
+margin:15px;
+font-size:24px;
+font-weight:bold;
+}
+
+.heart{
+position:fixed;
+top:-20px;
+font-size:25px;
+animation:fall linear forwards;
+pointer-events:none;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh);
+}
+}
+
+.firework{
+position:fixed;
+font-size:30px;
+animation:explode 1.5s forwards;
+pointer-events:none;
+}
+
+@keyframes explode{
+0%{
+opacity:1;
+transform:scale(0);
+}
+100%{
+opacity:0;
+transform:scale(3);
+}
+}
+</style>
+</head>
+
+<body>
+
+<div id="start">
+<h1>🎁 Ada sesuatu untuk Salwa 🎁</h1>
+<br>
+<button onclick="mulai()">Buka Surat Cinta ❤️</button>
+</div>
+
+<div id="main">
+
+<div class="neon">SALWA ❤️</div>
+
+<div id="countdown">
+🎂 Selamat Ulang Tahun ke-18, Salwa ❤️ 🎂
+</div>
+
+<img src="foto.jpg" alt="Salwa">
+
+<div class="card">
+<p id="typing"></p>
+</div>
+
+<br>
+
+<audio id="musik" loop>
+<source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+
+<script>
+
+const pesan = `
+
+Selamat ulang tahun ke-18, Salwa 🎂❤️
+
+Hari ini kamu resmi berusia 18 tahun.
+
+Selamat ya...
+sekarang kamu sudah semakin dewasa,
+meskipun kadang masih suka lupa naruh barang yang ternyata ada tepat di depan mata. 😆
+
+Di antara banyaknya tanggal dalam setahun,
+26 Juni selalu terasa lebih istimewa.
+
+Karena pada hari itulah dunia menghadirkan seseorang
+yang mampu membuat senyum sederhana terasa begitu berarti.
+
+Kata orang,
+usia 18 adalah awal dari kedewasaan.
+
+Tapi menurutku,
+usia 18 adalah bukti bahwa selama delapan belas tahun
+kamu berhasil tumbuh menjadi seseorang yang kuat,
+baik hati,
+dan menyenangkan untuk dikenang.
+
+Semoga setiap langkahmu dipenuhi kebahagiaan,
+setiap harapanmu menemukan jalannya,
+dan setiap impianmu perlahan menjadi nyata.
+
+Aku mungkin tidak pandai merangkai kata,
+tetapi aku tahu satu hal.
+
+Setiap kali namamu muncul di pikiranku,
+hari yang biasa terasa sedikit lebih indah.
+
+Terima kasih karena sudah menjadi Salwa.
+
+Tetaplah menjadi perempuan yang ceria,
+kuat,
+dan mampu membuat orang lain nyaman hanya dengan kehadiranmu.
+
+Dan jika suatu hari kamu merasa lelah,
+ingatlah bahwa ada seseorang yang diam-diam
+selalu mendoakan kebahagiaanmu.
+
+Selamat ulang tahun yang ke-18, Salwa.
+
+Semoga tahun ini dipenuhi tawa,
+kebahagiaan,
+dan lebih sedikit drama saat mencari barang yang sebenarnya tidak hilang. 😂❤️
+
+🌹 Dari seseorang yang mengagumi senyummu 🌹
+`;
+
+function mulai(){
+
+document.getElementById("start").style.display="none";
+document.getElementById("main").style.display="block";
+
+document.getElementById("musik").play();
+
+ketikPesan();
+hujanHati();
+
+for(let i=0;i<60;i++){
+setTimeout(kembangApi,i*100);
+}
+
+}
+
+function ketikPesan(){
+let i=0;
+const target=document.getElementById("typing");
+
+const interval=setInterval(()=>{
+target.innerHTML += pesan.charAt(i);
+i++;
+
+if(i>=pesan.length){
+clearInterval(interval);
+}
+},35);
+}
+
+function hujanHati(){
+setInterval(()=>{
+
+let h=document.createElement("div");
+
+h.className="heart";
+h.innerHTML="❤️";
+
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(3+Math.random()*4)+"s";
+
+document.body.appendChild(h);
+
+setTimeout(()=>{
+h.remove();
+},7000);
+
+},250);
+}
+
+function kembangApi(){
+
+let f=document.createElement("div");
+
+f.className="firework";
+
+const ikon=["🎆","🎇","✨","💖","🌟"];
+
+f.innerHTML=ikon[Math.floor(Math.random()*ikon.length)];
+
+f.style.left=Math.random()*100+"vw";
+f.style.top=Math.random()*80+"vh";
+
+document.body.appendChild(f);
+
+setTimeout(()=>{
+f.remove();
+},1500);
+}
+</script>
+
+</body>
+</html>
